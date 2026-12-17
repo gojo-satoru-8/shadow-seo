@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090f" />
   <title>سایه سئو | داشبورد خودکار و زنده سئو</title>
   <meta name="description" content="تحلیل زنده هر سایت، جعبه‌ابزار حرفه‌ای سئو، شبیه‌ساز گوگل، بررسی اسکیما و مرجع آموزشی سئو — سایه سئو." />
   <link rel="canonical" href="https://gojo-satoru-8.github.io/shadow-seo/" />
@@ -15,16 +16,34 @@
   <meta property="og:url" content="https://gojo-satoru-8.github.io/shadow-seo/" />
   <meta property="og:locale" content="fa_IR" />
 
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟣</text></svg>" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "سایه سئو",
-    "url": "https://gojo-satoru-8.github.io/shadow-seo/",
-    "inLanguage": "fa-IR",
-    "description": "داشبورد زنده و جعبه‌ابزار سئو"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "سایه سئو",
+        "url": "https://gojo-satoru-8.github.io/shadow-seo/",
+        "inLanguage": "fa-IR",
+        "description": "داشبورد زنده و جعبه‌ابزار سئو"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "ابزار زنده سئو سایه",
+        "applicationCategory": "SEO Tool",
+        "operatingSystem": "Web",
+        "url": "https://gojo-satoru-8.github.io/shadow-seo/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IRR"
+        }
+      }
+    ]
   }
   </script>
 
@@ -42,7 +61,9 @@
       --warn: #f59e0b;
       --bad: #ef4444;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
@@ -50,19 +71,28 @@
       color: var(--text);
       line-height: 1.8;
     }
+
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(9,9,15,.92);
-      position: sticky; top: 0; z-index: 20;
+      position: sticky;
+      top: 0;
+      z-index: 20;
       backdrop-filter: blur(8px);
     }
+
     .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 0; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
     }
+
     .brand { font-weight: 800; color: #a99cff; font-size: 1.1rem; }
     nav { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
     nav a:hover { color: #fff; }
@@ -79,10 +109,12 @@
       padding: 16px;
       margin-bottom: 16px;
     }
+
     .panel h2 { margin: 0 0 12px; font-size: 1.15rem; }
     .panel h3 { margin: 18px 0 8px; font-size: 1rem; color: #cfc8ff; }
 
     .analyzer-form { display: flex; gap: 10px; flex-wrap: wrap; }
+
     input[type="url"], input[type="text"], textarea {
       width: 100%;
       background: var(--panel-2);
@@ -94,96 +126,179 @@
       font-family: inherit;
       font-size: .95rem;
     }
-    textarea { min-height: 110px; resize: vertical; direction: ltr; text-align: left; }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+    }
+
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .row > * { flex: 1; min-width: 180px; }
 
     button {
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff; border: 0; padding: 11px 18px;
-      border-radius: 10px; font-weight: 700; cursor: pointer;
-      font-family: inherit; font-size: .95rem;
+      color: #fff;
+      border: 0;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .95rem;
     }
+
     button:disabled { opacity: .6; cursor: wait; }
 
-    .hint { color: var(--muted); font-size: .82rem; margin-top: 8px; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .chip {
-      background: var(--panel-2); border: 1px solid var(--border);
-      color: var(--muted); padding: 6px 10px; border-radius: 8px;
-      font-size: .82rem; cursor: pointer;
+    button.ghost {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
+
+    .hint { color: var(--muted); font-size: .82rem; margin-top: 8px; }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+
     .chip:hover { border-color: var(--primary); color: #fff; }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+
     .tab {
-      padding: 8px 13px; border-radius: 10px; cursor: pointer;
-      border: 1px solid var(--border); background: var(--panel-2);
-      color: var(--muted); font-size: .88rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: .88rem;
     }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     .score-box {
-      text-align: center; padding: 20px;
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px;
+      text-align: center;
+      padding: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
     }
+
     .score-num { font-size: 3rem; font-weight: 800; line-height: 1.1; }
     .score-label { color: var(--muted); font-size: .9rem; }
+
     .bar {
-      height: 10px; background: #1a1a2a; border-radius: 99px; overflow: hidden;
-      margin: 14px auto 0; max-width: 420px;
+      height: 10px;
+      background: #1a1a2a;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 14px auto 0;
+      max-width: 420px;
     }
-    .bar > i { display: block; height: 100%; width: 0%; transition: width .4s; border-radius: 99px; }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      transition: width .4s;
+      border-radius: 99px;
+    }
 
     .checks { list-style: none; padding: 0; margin: 12px 0 0; }
+
     .checks li {
-      display: flex; gap: 10px; align-items: flex-start;
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
-      background: var(--panel-2); border: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       font-size: .9rem;
     }
-    .checks .dot { flex: 0 0 auto; margin-top: 4px; width: 10px; height: 10px; border-radius: 50%; }
+
+    .checks .dot {
+      flex: 0 0 auto;
+      margin-top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
     .dot.ok { background: var(--ok); }
     .dot.warn { background: var(--warn); }
     .dot.bad { background: var(--bad); }
     .checks b { color: #fff; }
     .checks span { color: var(--muted); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
     }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
     .card h4 { margin: 0 0 6px; font-size: .98rem; }
     .card p { margin: 0; color: var(--muted); font-size: .86rem; }
 
     .serp {
-      background: #fff; color: #1a0dab; border-radius: 12px; padding: 14px;
-      direction: ltr; text-align: left; font-family: Arial, sans-serif;
+      background: #fff;
+      color: #1a0dab;
+      border-radius: 12px;
+      padding: 14px;
+      direction: ltr;
+      text-align: left;
+      font-family: Arial, sans-serif;
     }
+
     .serp .url { color: #202124; font-size: .82rem; }
     .serp .title { color: #1a0dab; font-size: 1.15rem; margin: 4px 0; line-height: 1.3; }
     .serp .desc { color: #4d5156; font-size: .88rem; line-height: 1.5; }
 
     pre.out {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; overflow: auto;
-      direction: ltr; text-align: left; font-size: .82rem;
-      white-space: pre-wrap; word-break: break-word;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow: auto;
+      direction: ltr;
+      text-align: left;
+      font-size: .82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
-    footer {
-      border-top: 1px solid var(--border); margin-top: 50px;
-      padding: 22px 0; color: var(--muted); text-align: center; font-size: .85rem;
-    }
     .hidden { display: none; }
+    footer { margin: 0; padding: 0; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="container nav">
-    <a class="brand" href="#">🟣 سایه سئو</a>
+    <a class="brand" href="./">🟣 سایه سئو</a>
     <nav>
       <a href="#analyzer">آنالایزر زنده</a>
       <a href="#tools">جعبه‌ابزار</a>
@@ -201,16 +316,20 @@
 
   <section class="panel" id="analyzer">
     <h2>🔎 تحلیل زنده هر سایت (همین حالا)</h2>
+
     <div class="analyzer-form">
       <input id="urlInput" type="url" placeholder="https://example.com" />
-      <button id="analyzeBtn">آنالیز کن</button>
+      <button id="analyzeBtn" type="button">آنالیز کن</button>
     </div>
+
     <div class="chips">
       <span class="chip" data-url="https://example.com">example.com</span>
       <span class="chip" data-url="https://wikipedia.org">wikipedia.org</span>
       <span class="chip" data-url="https://gojo-satoru-8.github.io/shadow-seo/">سایت خودت</span>
     </div>
+
     <p class="hint">⚠️ به‌خاطر محدودیت CORS مرورگر، برخی سایت‌ها ممکن است مسدود شوند. در آن صورت از «آنالایزر HTML» پایین‌تر استفاده کن.</p>
+    <div id="liveStatus" class="hint"></div>
 
     <div id="liveResult" class="hidden" style="margin-top:16px;">
       <div class="score-box">
@@ -234,8 +353,9 @@
   <section class="panel tab-panel" data-panel="html">
     <h2>🧩 آنالایزر کد HTML (آفلاین)</h2>
     <textarea id="htmlInput" placeholder="<!DOCTYPE html> ... کد HTML صفحه را اینجا بچسبان"></textarea>
-    <div style="margin-top:10px;">
-      <button id="analyzeHtmlBtn">تحلیل کد HTML</button>
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="analyzeHtmlBtn" type="button">تحلیل کد HTML</button>
+      <button id="sampleHtmlBtn" class="ghost" type="button">✨ پر کردن با نمونه</button>
     </div>
     <div id="htmlResult" class="hidden" style="margin-top:16px;">
       <div class="score-box">
@@ -264,9 +384,9 @@
       <textarea id="serpDesc" style="min-height:70px;">تحلیل زنده هر سایت، جعبه‌ابزار حرفه‌ای سئو، شبیه‌ساز گوگل و مرجع آموزشی سئو — سایه سئو.</textarea>
     </div>
     <div style="margin-top:12px;" class="serp" id="serpPreview">
-      <div class="url" id="pUrl">https://gojo-satoru-8.github.io/shadow-seo/</div>
-      <div class="title" id="pTitle">عنوان صفحه</div>
-      <div class="desc" id="pDesc">توضیحات صفحه</div>
+      <div class="url" id="pUrl"></div>
+      <div class="title" id="pTitle"></div>
+      <div class="desc" id="pDesc"></div>
     </div>
     <ul class="checks" id="serpChecks" style="margin-top:14px;"></ul>
   </section>
@@ -281,21 +401,25 @@
       <label class="hint">توضیحات</label>
       <textarea id="mgDesc" style="min-height:70px;">تحلیل زنده سایت و جعبه‌ابزار سئو</textarea>
     </div>
-    <div style="margin-top:10px;"><button id="mgBtn">تولید کد</button></div>
+    <div style="margin-top:10px;">
+      <label class="hint">آدرس تصویر Open Graph (اختیاری)</label>
+      <input id="mgImg" type="text" placeholder="https://example.com/og.jpg" />
+    </div>
+    <div style="margin-top:10px;"><button id="mgBtn" type="button">تولید کد</button></div>
     <pre class="out" id="mgOut"></pre>
   </section>
 
   <section class="panel tab-panel hidden" data-panel="kw">
     <h2>📊 تحلیل‌گر متن و کلمه کلیدی</h2>
-    <textarea id="kwText" placeholder="متن مقاله را اینجا بچسبان..."></textarea>
-    <div style="margin-top:10px;"><button id="kwBtn">تحلیل متن</button></div>
+    <textarea id="kwText" style="direction:rtl; text-align:right;" placeholder="متن مقاله را اینجا بچسبان..."></textarea>
+    <div style="margin-top:10px;"><button id="kwBtn" type="button">تحلیل متن</button></div>
     <div id="kwOut" style="margin-top:14px;"></div>
   </section>
 
   <section class="panel tab-panel hidden" data-panel="schema">
     <h2>🧬 بررسی‌کننده JSON-LD (اسکیما)</h2>
     <textarea id="schemaInput" placeholder='{"@context":"https://schema.org","@type":"Article", ...}'></textarea>
-    <div style="margin-top:10px;"><button id="schemaBtn">اعتبارسنجی</button></div>
+    <div style="margin-top:10px;"><button id="schemaBtn" type="button">اعتبارسنجی</button></div>
     <pre class="out" id="schemaOut"></pre>
   </section>
 
@@ -323,25 +447,30 @@
 
 </main>
 
-<footer>
-  <div class="container">
-    ساخته‌شده با عشق روی GitHub Pages • سایه سئو 🗿
-  </div>
-</footer>
+<footer></footer>
 
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
 
-  // به‌روزرسانی خودکار canonical و og:url با آدرس فعلی
+  // اصلاح canonical پویا بدون index.html
   try {
-    const currentUrl = window.location.origin + window.location.pathname;
+    const cleanPath = window.location.pathname.replace(/index\.html$/i, '');
+    const currentUrl = window.location.origin + cleanPath;
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', currentUrl);
     const ogUrlEl = document.querySelector('meta[property="og:url"]');
     if (ogUrlEl) ogUrlEl.setAttribute('content', currentUrl);
   } catch (e) {}
+
+  function normalizePersian(str) {
+    return str
+      .replace(/[يى]/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه');
+  }
 
   function analyzeHtml(html) {
     const parser = new DOMParser();
@@ -351,17 +480,17 @@
 
     const title = (doc.querySelector('title')?.textContent || '').trim();
     const metaDesc = (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim();
-    const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+    const canonical = (doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '').trim();
     const robots = (doc.querySelector('meta[name="robots"]')?.getAttribute('content') || '').toLowerCase();
     const h1s = doc.querySelectorAll('h1');
     const h2s = doc.querySelectorAll('h2');
     const imgs = doc.querySelectorAll('img');
-    const imgsNoAlt = Array.from(imgs).filter(i => !i.getAttribute('alt'));
-    const ogTitle = doc.querySelector('meta[property="og:title"]');
-    const ogDesc = doc.querySelector('meta[property="og:description"]');
+    const imgsNoAlt = Array.from(imgs).filter(i => !(i.getAttribute('alt') || '').trim());
+    const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
+    const ogDesc = doc.querySelector('meta[property="og:description"]')?.getAttribute('content');
     const schemas = doc.querySelectorAll('script[type="application/ld+json"]');
 
-    // Title
+    // 1) Title — 16 نمره
     if (!title) {
       checks.push({ level: 'bad', title: 'تگ Title وجود ندارد', desc: 'عنوان صفحه برای سئو حیاتی است.' });
     } else if (title.length < 30 || title.length > 65) {
@@ -369,41 +498,41 @@
       score += 8;
     } else {
       checks.push({ level: 'ok', title: 'تگ Title مناسب است', desc: `«${title}» (${title.length} کاراکتر)` });
-      score += 15;
+      score += 16;
     }
 
-    // Meta Description
+    // 2) Meta Description — 14 نمره
     if (!metaDesc) {
       checks.push({ level: 'bad', title: 'Meta Description ندارد', desc: 'توضیحات متا شانس کلیک را بالا می‌برد.' });
     } else if (metaDesc.length < 70 || metaDesc.length > 165) {
       checks.push({ level: 'warn', title: 'طول Meta Description بهینه نیست', desc: `طول فعلی: ${metaDesc.length} کاراکتر (بهینه: ۷۰ تا ۱۶۰).` });
-      score += 8;
+      score += 7;
     } else {
       checks.push({ level: 'ok', title: 'Meta Description مناسب است', desc: `${metaDesc.length} کاراکتر` });
-      score += 12;
+      score += 14;
     }
 
-    // H1
+    // 3) H1 — 12 نمره
     if (h1s.length === 0) {
       checks.push({ level: 'bad', title: 'تگ H1 وجود ندارد', desc: 'هر صفحه باید یک H1 واضح داشته باشد.' });
     } else if (h1s.length > 1) {
       checks.push({ level: 'warn', title: 'چندین H1 وجود دارد', desc: `تعداد H1: ${h1s.length} — بهتر است فقط یکی باشد.` });
-      score += 7;
+      score += 6;
     } else {
       checks.push({ level: 'ok', title: 'یک H1 مناسب وجود دارد', desc: `«${(h1s[0].textContent || '').trim().slice(0, 60)}»` });
       score += 12;
     }
 
-    // Canonical
+    // 4) Canonical — 10 نمره
     if (!canonical) {
       checks.push({ level: 'warn', title: 'تگ Canonical وجود ندارد', desc: 'برای جلوگیری از محتوای تکراری توصیه می‌شود.' });
-      score += 4;
+      score += 3;
     } else {
       checks.push({ level: 'ok', title: 'تگ Canonical دارد', desc: canonical });
       score += 10;
     }
 
-    // Robots
+    // 5) Robots / Indexability — 8 نمره
     if (robots.includes('noindex')) {
       checks.push({ level: 'bad', title: 'صفحه noindex است', desc: 'این صفحه ایندکس نمی‌شود!' });
     } else {
@@ -411,16 +540,18 @@
       score += 8;
     }
 
-    // OG
+    // 6) Open Graph — 8 نمره
     if (ogTitle && ogDesc) {
-      checks.push({ level: 'ok', title: 'تگ‌های Open Graph دارد', desc: 'نمایش خوب در شبکه‌های اجتماعی.' });
+      checks.push({ level: 'ok', title: 'تگ‌های Open Graph کامل است', desc: 'نمایش خوب در شبکه‌های اجتماعی.' });
       score += 8;
+    } else if (ogTitle || ogDesc) {
+      checks.push({ level: 'warn', title: 'Open Graph ناقص است', desc: 'یکی از og:title یا og:description وجود دارد.' });
+      score += 4;
     } else {
-      checks.push({ level: 'warn', title: 'Open Graph کامل نیست', desc: 'og:title یا og:description وجود ندارد.' });
-      score += 3;
+      checks.push({ level: 'warn', title: 'Open Graph ندارد', desc: 'og:title و og:description تعریف نشده‌اند.' });
     }
 
-    // Images ALT
+    // 7) Images ALT — 10 نمره
     if (imgs.length === 0) {
       checks.push({ level: 'ok', title: 'تصویری در صفحه نیست', desc: 'یا صفحه بدون تصویر است.' });
       score += 5;
@@ -429,38 +560,42 @@
       checks.push({
         level: ratio > 0.5 ? 'bad' : 'warn',
         title: `${imgsNoAlt.length} تصویر بدون alt`,
-        desc: `از ${imgs.length} تصویر، ${imgsNoAlt.length} مورد alt ندارد.`
+        desc: `از ${imgs.length} تصویر، ${imgsNoAlt.length} مورد alt ندارد یا خالی است.`
       });
-      score += Math.round(8 * (1 - ratio));
+      score += Math.max(0, Math.round(10 * (1 - ratio)));
     } else {
       checks.push({ level: 'ok', title: 'همه تصاویر alt دارند', desc: `${imgs.length} تصویر بررسی شد.` });
       score += 10;
     }
 
-    // Schema
+    // 8) Schema — 8 نمره
     if (schemas.length > 0) {
       checks.push({ level: 'ok', title: 'داده ساختاریافته (JSON-LD) دارد', desc: `${schemas.length} اسکیما یافت شد.` });
-      score += 10;
+      score += 8;
     } else {
       checks.push({ level: 'warn', title: 'داده ساختاریافته ندارد', desc: 'افزودن Schema شانس نمایش غنی را بیشتر می‌کند.' });
     }
 
-    // Word count
-    const text = (doc.body?.textContent || '').replace(/\s+/g, ' ').trim();
-    const words = text ? text.split(' ').length : 0;
+    // 9) محتوای متنی — 10 نمره (بدون script/style)
+    const clone = doc.cloneNode(true);
+    clone.querySelectorAll('script, style, noscript').forEach(el => el.remove());
+    const text = (clone.body?.textContent || '').replace(/\s+/g, ' ').trim();
+    const words = text ? text.split(/\s+/).filter(w => /[\u0600-\u06FFa-zA-Z0-9]/.test(w)).length : 0;
+
     if (words < 300) {
-      checks.push({ level: 'warn', title: 'محتوای متنی کم است', desc: `حدود ${words} کلمه یافت شد.` });
+      checks.push({ level: 'warn', title: 'محتوای متنی کم است', desc: `حدود ${words} کلمه یافت شد (بهتر است بالای ۳۰۰ باشد).` });
       score += 4;
     } else {
       checks.push({ level: 'ok', title: 'محتوای متنی کافی دارد', desc: `حدود ${words} کلمه.` });
       score += 10;
     }
 
-    // H2
+    // 10) ساختار H2 — 4 نمره
     if (h2s.length === 0) {
       checks.push({ level: 'warn', title: 'تگ H2 وجود ندارد', desc: 'ساختار سرفصل‌ها به خوانایی و سئو کمک می‌کند.' });
     } else {
       checks.push({ level: 'ok', title: `تعداد H2: ${h2s.length}`, desc: 'ساختار سرفصل‌ها مناسب است.' });
+      score += 4;
     }
 
     const finalScore = Math.max(0, Math.min(100, Math.round(score)));
@@ -490,31 +625,50 @@
   async function fetchHtml(url) {
     const proxies = [
       'https://api.allorigins.win/raw?url=',
+      'https://api.codetabs.com/v1/proxy?quest=',
       'https://corsproxy.io/?'
     ];
+
+    let lastErr = null;
     for (const proxy of proxies) {
       try {
         const res = await fetch(proxy + encodeURIComponent(url));
-        if (res.ok) return await res.text();
-      } catch (e) {}
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text.length > 20) return text;
+        }
+      } catch (e) {
+        lastErr = e;
+      }
     }
-    throw new Error('دریافت HTML ناموفق بود');
+    throw lastErr || new Error('دریافت HTML ناموفق بود');
   }
 
   $('#analyzeBtn').addEventListener('click', async () => {
-    const url = $('#urlInput').value.trim();
+    let url = $('#urlInput').value.trim();
     if (!url) return;
+    if (!/^https?:\/\//i.test(url)) {
+      url = 'https://' + url;
+      $('#urlInput').value = url;
+    }
+
     const btn = $('#analyzeBtn');
-    btn.disabled = true; btn.textContent = 'در حال تحلیل...';
+    const statusEl = $('#liveStatus');
+    btn.disabled = true;
+    btn.textContent = 'در حال تحلیل...';
+    statusEl.textContent = 'در حال دریافت HTML از سایت...';
+
     try {
       const html = await fetchHtml(url);
       const { score, checks } = analyzeHtml(html);
       $('#liveResult').classList.remove('hidden');
       renderResult(score, checks, 'live');
+      statusEl.textContent = '';
     } catch (e) {
-      alert('خطا در دریافت HTML سایت. ممکن است سایت اجازه CORS ندهد. از آنالایزر HTML استفاده کن.');
+      statusEl.textContent = '❌ خطا در دریافت HTML سایت (محدودیت CORS یا پروکسی). لطفاً از «آنالایزر HTML» استفاده کن.';
     } finally {
-      btn.disabled = false; btn.textContent = 'آنالیز کن';
+      btn.disabled = false;
+      btn.textContent = 'آنالیز کن';
     }
   });
 
@@ -528,6 +682,30 @@
     const { score, checks } = analyzeHtml(html);
     $('#htmlResult').classList.remove('hidden');
     renderResult(score, checks, 'html');
+  });
+
+  $('#sampleHtmlBtn').addEventListener('click', () => {
+    $('#htmlInput').value = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نمونه صفحه تست سئو | سایه سئو</title>
+  <meta name="description" content="این یک نمونه HTML برای تست ابزار آنالایزر سئوی سایه سئو است که تمام تگ‌های ضروری را دارد.">
+  <link rel="canonical" href="https://example.com/test/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="نمونه صفحه تست سئو">
+  <meta property="og:description" content="تست Open Graph">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"تست"}
+  </script>
+</head>
+<body>
+  <h1>عنوان اصلی صفحه تست</h1>
+  <h2>زیرعنوان اول</h2>
+  <p>این متن نمونه برای بررسی طول محتوا و تحلیل کلمات کلیدی است. سئو یعنی بهینه‌سازی برای موتورهای جستجو.</p>
+  <img src="test.jpg" alt="تصویر تست">
+</body>
+</html>`;
   });
 
   $$('.tab').forEach(tab => {
@@ -551,26 +729,43 @@
     $('#pDesc').textContent = desc || 'توضیحات صفحه';
 
     const checks = [];
-    if (title.length >= 30 && title.length <= 65) checks.push({ level: 'ok', title: 'طول Title مناسب است', desc: `${title.length} کاراکتر` });
-    else checks.push({ level: 'warn', title: 'طول Title را تنظیم کن', desc: `الان ${title.length} کاراکتر است (بهینه: ۳۰ تا ۶۵).` });
+    if (title.length >= 30 && title.length <= 65) {
+      checks.push({ level: 'ok', title: 'طول Title مناسب است', desc: `${title.length} کاراکتر` });
+    } else {
+      checks.push({ level: 'warn', title: 'طول Title را تنظیم کن', desc: `الان ${title.length} کاراکتر است (بهینه: ۳۰ تا ۶۵).` });
+    }
 
-    if (desc.length >= 70 && desc.length <= 160) checks.push({ level: 'ok', title: 'طول Description مناسب است', desc: `${desc.length} کاراکتر` });
-    else checks.push({ level: 'warn', title: 'طول Description را تنظیم کن', desc: `الان ${desc.length} کاراکتر است (بهینه: ۷۰ تا ۱۶۰).` });
+    if (desc.length >= 70 && desc.length <= 160) {
+      checks.push({ level: 'ok', title: 'طول Description مناسب است', desc: `${desc.length} کاراکتر` });
+    } else {
+      checks.push({ level: 'warn', title: 'طول Description را تنظیم کن', desc: `الان ${desc.length} کاراکتر است (بهینه: ۷۰ تا ۱۶۰).` });
+    }
 
     $('#serpChecks').innerHTML = checks.map(c => `
       <li><span class="dot ${c.level}"></span><div><b>${c.title}</b><br><span>${c.desc}</span></div></li>
     `).join('');
   }
+
   ['serpTitle', 'serpUrl', 'serpDesc'].forEach(id => {
     document.getElementById(id).addEventListener('input', updateSerp);
   });
   updateSerp();
 
+  function escapeHtmlAttr(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
   $('#mgBtn').addEventListener('click', () => {
-    const title = $('#mgTitle').value;
-    const desc = $('#mgDesc').value;
-    const url = $('#mgUrl').value;
-    const code = `
+    const title = escapeHtmlAttr($('#mgTitle').value);
+    const desc = escapeHtmlAttr($('#mgDesc').value);
+    const url = escapeHtmlAttr($('#mgUrl').value);
+    const img = escapeHtmlAttr($('#mgImg').value.trim());
+
+    let code = `
 <title>${title}</title>
 <meta name="description" content="${desc}" />
 <link rel="canonical" href="${url}" />
@@ -579,35 +774,51 @@
 <meta property="og:title" content="${title}" />
 <meta property="og:description" content="${desc}" />
 <meta property="og:url" content="${url}" />
-<meta property="og:locale" content="fa_IR" />
+<meta property="og:locale" content="fa_IR" />`;
 
-<meta name="twitter:card" content="summary_large_image" />
-    `.trim();
-    $('#mgOut').textContent = code;
+    if (img) {
+      code += `\n<meta property="og:image" content="${img}" />`;
+    }
+
+    code += `\n\n<meta name="twitter:card" content="summary_large_image" />`;
+
+    $('#mgOut').textContent = code.trim();
   });
 
   $('#kwBtn').addEventListener('click', () => {
-    const text = $('#kwText').value.trim();
+    const text = normalizePersian($('#kwText').value.trim());
     if (!text) return;
-    const words = text.split(/\s+/).filter(Boolean);
-    const total = words.length;
+
+    const rawWords = text.split(/\s+/).filter(w => /[\u0600-\u06FFa-zA-Z0-9]/.test(w));
+    const total = rawWords.length;
     const freq = {};
-    const stop = new Set(['و','در','به','از','که','این','را','با','است','برای','یک','تا','ها','های','می','بر','هم','اما','یا','نیز','بود','شد','شده','ما','شما','او','آن']);
-    words.forEach(w => {
-      const clean = w.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, '').toLowerCase();
+    const stop = new Set([
+      'و','در','به','از','که','این','را','با','است','برای','یک','تا','ها','های',
+      'می','بر','هم','اما','یا','نیز','بود','شد','شده','ما','شما','او','آن','هر',
+      'چه','چون','پس','اگر','دارد','دارند','کرد','کردن','شود','می‌شود'
+    ]);
+
+    rawWords.forEach(w => {
+      const clean = w
+        .replace(/[^\u0600-\u06FFa-zA-Z0-9\u200c]/g, '')
+        .toLowerCase();
       if (!clean || clean.length < 2 || stop.has(clean)) return;
       freq[clean] = (freq[clean] || 0) + 1;
     });
+
     const top = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const sentenceCount = text.split(/[.!؟?]/).filter(s => s.trim().length > 0).length;
 
     $('#kwOut').innerHTML = `
       <div class="grid-2">
         <div class="card"><h4>تعداد کلمات</h4><p style="font-size:1.6rem;color:#fff;font-weight:800;">${total}</p></div>
-        <div class="card"><h4>تعداد جملات تقریبی</h4><p style="font-size:1.6rem;color:#fff;font-weight:800;">${text.split(/[.!؟?]/).filter(Boolean).length}</p></div>
+        <div class="card"><h4>تعداد جملات تقریبی</h4><p style="font-size:1.6rem;color:#fff;font-weight:800;">${sentenceCount}</p></div>
       </div>
       <h3>پرکاربردترین کلمات</h3>
       <ul class="checks">
-        ${top.map(([w, c]) => `<li><span class="dot ok"></span><div><b>${w}</b> — ${c} بار (${((c/total)*100).toFixed(1)}٪)</div></li>`).join('')}
+        ${top.length ? top.map(([w, c]) => `
+          <li><span class="dot ok"></span><div><b>${w}</b> — ${c} بار (${((c / total) * 100).toFixed(1)}٪)</div></li>
+        `).join('') : '<li><span class="dot warn"></span><div>کلمه قابل توجهی پیدا نشد.</div></li>'}
       </ul>
     `;
   });
@@ -615,15 +826,26 @@
   $('#schemaBtn').addEventListener('click', () => {
     const raw = $('#schemaInput').value.trim();
     const out = $('#schemaOut');
-    if (!raw) { out.textContent = 'چیزی وارد کن'; return; }
+    if (!raw) {
+      out.textContent = 'چیزی وارد کن';
+      return;
+    }
+
     try {
       const data = JSON.parse(raw);
-      const items = Array.isArray(data) ? data : [data];
+      let items = Array.isArray(data) ? data : [data];
+
+      // پشتیبانی از @graph
+      if (!Array.isArray(data) && Array.isArray(data['@graph'])) {
+        items = data['@graph'];
+      }
+
       const lines = items.map((it, i) => {
-        const type = it['@type'] || 'نامشخص';
+        const type = Array.isArray(it['@type']) ? it['@type'].join(', ') : (it['@type'] || 'نامشخص');
         const ctx = it['@context'] || 'ندارد';
         return `#${i + 1} — @type: ${type} | @context: ${ctx}`;
       });
+
       out.textContent = '✅ JSON معتبر است.\n\n' + lines.join('\n') + '\n\nنکته: برای اعتبارسنجی عمیق‌تر در Google Rich Results Test هم چک کن.';
     } catch (e) {
       out.textContent = '❌ JSON نامعتبر است:\n' + e.message;
